@@ -1,0 +1,7 @@
+# Básico (todas las herramientas salvo las opcionales)
+fonttools>=4.50
+brotli            # para exportar WOFF2 con pyftsubset
+numpy
+pillow
+scipy
+scikit-image

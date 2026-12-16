@@ -1,0 +1,6 @@
+# Solo para probar_superresolucion.py
+spandrel
+opencv-contrib-python-headless<5
+# Solo para lens_local.py y probar_superresolucion.py (modelos Real-ESRGAN)
+torch
+torchvision

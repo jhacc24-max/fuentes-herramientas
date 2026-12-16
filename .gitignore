@@ -1,0 +1,27 @@
+# Imágenes de prueba, recortes y hojas de comparación (pueden mostrar marcas reales)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.svg
+pruebas/
+# Fuentes generadas o descargadas
+*.ttf
+*.otf
+*.woff
+*.woff2
+# Modelos de IA (pesados)
+modelos/
+*.pth
+*.pb
+*.onnx
+# Repos clonados para comparar (google/fonts, Lens)
+gf/
+lens/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Claves
+.env
+.env.*
