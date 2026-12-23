@@ -1,0 +1,18 @@
+{
+  "name": "letras-fisica",
+  "version": "1.0.0",
+  "description": "Efectos de letras con física simulada (rebote, roce, resortes, cuerpos blandos) para web, video y curvas",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "main": "letras-fisica.js",
+  "scripts": {
+    "probar": "node pruebas/probar.mjs",
+    "variantes": "node pruebas/variantes.mjs",
+    "lista": "node exportar.mjs --lista"
+  },
+  "optionalDependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  },
+  "engines": { "node": ">=18" }
+}
