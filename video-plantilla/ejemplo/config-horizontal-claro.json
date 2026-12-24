@@ -1,0 +1,262 @@
+{
+  "formato": "horizontal",
+  "tema": "claro",
+  "fps": 30,
+  "velocidad_texto": 1.5,
+  "marca": {
+    "nombre": "Tienda Demo",
+    "resaltar": "D",
+    "eslogan": "Tu inventario al instante",
+    "logo": null
+  },
+  "colores": {},
+  "fuentes": {},
+  "intro": {
+    "duracion": 2.8
+  },
+  "escenas": [
+    {
+      "pantalla": "pantallas/01-inicio.png",
+      "duracion": 5.6,
+      "lado": "izquierda",
+      "titulo": [
+        "Todo tu",
+        "negocio",
+        "*en tu*",
+        "*celular*"
+      ],
+      "sub": [
+        "Stock, ventas",
+        "y lo que se",
+        "está agotando"
+      ],
+      "conteos": [
+        {
+          "valor": "41",
+          "pos": [
+            66,
+            338
+          ],
+          "tam": 104,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "t": 1.2,
+          "borrar": [
+            62,
+            250,
+            190,
+            348
+          ]
+        },
+        {
+          "valor": "389",
+          "pos": [
+            92,
+            752
+          ],
+          "tam": 80,
+          "t": 1.4,
+          "borrar": [
+            86,
+            678,
+            256,
+            764
+          ]
+        }
+      ],
+      "destellos": [
+        {
+          "rect": [
+            20,
+            160,
+            760,
+            540
+          ],
+          "t": 2.0
+        }
+      ],
+      "focos": [
+        {
+          "rect": [
+            32,
+            578,
+            748,
+            992
+          ],
+          "desde": 2.7,
+          "hasta": 4.2
+        }
+      ],
+      "toques": [
+        {
+          "x": 90,
+          "y": 1130,
+          "t": 5.0
+        }
+      ]
+    },
+    {
+      "pantalla": "pantallas/02-escanear.png",
+      "duracion": 6.5,
+      "caja": {
+        "titulo": "Polo básico",
+        "detalle": "Azul · Talla M",
+        "tapa": "TIENDA DEMO",
+        "codigo": "POL-001 · M"
+      },
+      "titulo": [
+        "Apunta la",
+        "cámara",
+        "*a la caja*"
+      ],
+      "sub": [
+        "y el producto",
+        "se suma solo"
+      ],
+      "escaneo": {
+        "rect": [
+          32,
+          252,
+          748,
+          968
+        ],
+        "t": 1.0,
+        "leido": 3.4,
+        "texto": "✓ ¡Leído!"
+      },
+      "chips": [
+        {
+          "texto": "Polo básico · Talla M",
+          "pos": [
+            390,
+            1262
+          ],
+          "t": 3.9,
+          "color": [
+            31,
+            59,
+            115
+          ],
+          "tam": 30
+        },
+        {
+          "texto": "Confirmar venta · 1 producto",
+          "pos": [
+            390,
+            1420
+          ],
+          "t": 4.6,
+          "tam": 34
+        }
+      ],
+      "toques": [
+        {
+          "x": 390,
+          "y": 1420,
+          "t": 5.9
+        }
+      ]
+    },
+    {
+      "pantalla": "pantallas/03-cobro.png",
+      "duracion": 6.2,
+      "entrada": "hoja",
+      "lado": "derecha",
+      "titulo": [
+        "Cobra en",
+        "efectivo",
+        "*o billetera*"
+      ],
+      "sub": [
+        "y te avisa",
+        "cuando llega"
+      ],
+      "aviso": {
+        "t": 2.2,
+        "titulo": "Pago recibido",
+        "monto": "S/ 120.00",
+        "detalle": "Cliente de ejemplo · 12:46",
+        "icono": "S/"
+      },
+      "festejo": {
+        "t": 4.2,
+        "tipo": "confeti",
+        "pos": [
+          390,
+          400
+        ]
+      },
+      "toques": [
+        {
+          "x": 390,
+          "y": 1420,
+          "t": 3.6
+        }
+      ]
+    },
+    {
+      "pantalla": "pantallas/04-reporte.png",
+      "duracion": 6.0,
+      "lado": "arriba",
+      "giro": true,
+      "titulo": [
+        "Reporte y",
+        "*Excel*",
+        "*con gráficos*"
+      ],
+      "sub": [
+        "descárgalo en un toque"
+      ],
+      "toques": [
+        {
+          "x": 634,
+          "y": 97,
+          "t": 1.6
+        }
+      ],
+      "tarjeta": {
+        "t": 1.8,
+        "titulo": "reporte-del-mes.xlsx",
+        "subtitulo": "Vendidos por producto",
+        "filas": [
+          [
+            "Polo básico",
+            30
+          ],
+          [
+            "Casaca ligera",
+            18
+          ],
+          [
+            "Gorra",
+            12
+          ],
+          [
+            "Mochila",
+            9
+          ],
+          [
+            "Medias",
+            6
+          ]
+        ]
+      }
+    }
+  ],
+  "cierre": {
+    "duracion": 5,
+    "llamado": "Pídelo hoy",
+    "nombre": "",
+    "telefono": "",
+    "web": "tiendademo.example"
+  },
+  "musica": {
+    "activar": true,
+    "bpm": 122,
+    "volumen": 1.0,
+    "archivo": null
+  }
+}
