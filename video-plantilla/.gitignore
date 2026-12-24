@@ -1,0 +1,14 @@
+# videos y cuadros generados
+*.mp4
+*.mov
+*.wav
+salida/
+__pycache__/
+# tus configs con datos reales (nombre, teléfono) no se suben
+*.local.json
+mi-*.json
+.env
+
+# la raíz ignora .png y .ttf; aquí sí se suben las fuentes libres y las pantallas de ejemplo
+!fuentes/*.ttf
+!ejemplo/pantallas/*.png
