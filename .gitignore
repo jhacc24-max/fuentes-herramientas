@@ -25,3 +25,8 @@ __pycache__/
 # Claves
 .env
 .env.*
+# letras-fisica sí lleva su fuente OFL y sus pruebas de código
+!letras-fisica/fuentes/*.woff2
+!letras-fisica/pruebas/
+letras-fisica/node_modules/
+letras-fisica/revision/

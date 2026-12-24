@@ -1,9 +1,10 @@
 # fuentes-herramientas
 
-Herramientas abiertas y gratis para dos trabajos:
+Herramientas abiertas y gratis para tres trabajos:
 
 - **fuentes-exactas**: dar con la fuente que se ve en una página, código o imagen, o con su equivalente gratis más cercano.
 - **fuentes-a-medida**: editar una fuente libre (OFL) hasta que se parezca letra por letra, o convertir un logotipo en fuente o SVG.
+- **letras-fisica**: 21 efectos donde las letras se mueven con física simulada (caer, rebotar, apretar, rodar, dominó, globo…), para web, apps y video MP4. Ver `letras-fisica/README.md`.
 
 Todo funciona comparando píxeles, sin IA y sin gastar tokens. Las instrucciones completas están en
 `skills/fuentes-exactas/SKILL.md` y `skills/fuentes-a-medida/SKILL.md`.

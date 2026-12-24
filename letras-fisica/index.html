@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letras con física</title>
+<meta name="claude:search" content="Catálogo de 21 efectos de texto donde las letras se mueven con física simulada: caen, rebotan, se aprietan como esponja, ruedan, cuelgan de hilos o se derrumban como dominó. Cada efecto se ve en vivo y se ajusta con un panel de palabra, letras, retraso, recorrido, peso y modo realista o caricatura. Parecido a un generador de tipografía cinética o motion type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+@font-face{font-family:"Bricolage LF";src:url(fuentes/Bricolage-ExtraBold.woff2) format("woff2");font-weight:800;font-display:block}
+@font-face{font-family:"Bricolage LF Estrecha";src:url(fuentes/Bricolage-ExtraBoldCondensed.woff2) format("woff2");font-weight:800;font-display:block}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111318,#eef0f3);--sub:light-dark(#5b606b,#a3a9b4);--line:light-dark(#e4e6ea,#262b33);--card:light-dark(#f5f6f8,#161a21);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}
+a{color:inherit}
+.envoltura{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 10px;border-bottom:6px solid var(--red)}
+header p{margin:6px 0 0;color:var(--sub);max-width:70ch}
+.editor{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;padding:20px 0}
+@media(max-width:900px){.editor{grid-template-columns:minmax(0,1fr)}}
+.escenario{position:relative;background:var(--card);border-radius:14px;overflow:hidden;display:grid;place-items:center;min-height:240px}
+.escenario canvas{width:100%;height:auto;max-height:72vh;object-fit:contain;display:block}
+.escenario .nota{position:absolute;inset:auto 10px 10px auto;font-size:13px;background:var(--bg);color:var(--sub);padding:2px 8px;border-radius:8px}
+.barra{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.panel{display:grid;gap:14px;align-content:start}
+.campo{display:grid;gap:4px}
+.campo>span{font-size:14px;font-weight:600}
+.campo small{color:var(--sub);font-size:13px}
+input[type=text],select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px}
+input[type=color]{width:44px;height:44px;border:2px solid var(--line);border-radius:10px;padding:2px;background:var(--bg)}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.fuerte{background:var(--red);border-color:var(--red);color:#fff}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.doble{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.fichas{display:flex;flex-wrap:wrap;gap:6px}
+.fichas button{min-width:44px;padding:6px 10px;font-weight:800}
+.modo{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.catalogo{padding:8px 0 40px}
+.catalogo h2{margin:18px 0 4px}
+.catalogo>p{color:var(--sub);margin:0 0 14px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.tarjeta{background:var(--card);border-radius:14px;overflow:hidden;border:2px solid transparent;cursor:pointer;text-align:left;padding:0;display:grid;font-weight:400}
+.tarjeta:hover,.tarjeta[aria-current=true]{border-color:var(--red)}
+.tarjeta canvas{width:100%;aspect-ratio:16/9;display:block;background:#e6261f}
+.tarjeta div{padding:10px 12px 12px}
+.tarjeta h3{font-size:19px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tarjeta h3 em{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--sub)}
+.tarjeta p{margin:4px 0 0;font-size:14px;color:var(--sub)}
+pre{background:var(--card);padding:12px;border-radius:10px;font-size:13px;overflow-x:auto;margin:0}
+footer{border-top:6px solid var(--red);padding:16px 0 40px;color:var(--sub);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="envoltura">
+  <h1>Letras con física</h1>
+  <p>21 efectos donde cada letra tiene masa, rebote y roce de verdad. Elige uno del catálogo, cambia la palabra y ajusta el movimiento.</p>
+</div></header>
+
+<main class="envoltura">
+  <section class="editor" aria-label="Editor del efecto">
+    <div>
+      <div class="escenario"><canvas id="lienzo" width="1920" height="1080" aria-label="Vista del efecto"></canvas><span class="nota" id="nota">Calculando…</span></div>
+      <div class="barra">
+        <button class="fuerte" id="repetir">Repetir</button>
+        <button id="copiarWeb">Copiar código web</button>
+        <button id="copiarVideo">Copiar comando de video</button>
+        <button id="grabar" hidden>Grabar video</button>
+      </div>
+      <pre id="codigo" hidden></pre>
+    </div>
+    <div class="panel">
+      <label class="campo"><span>Palabra</span><input type="text" id="texto" value="BOUNCE" maxlength="40"><small>Usa una barra / para dos líneas</small></label>
+      <div class="doble">
+        <label class="campo"><span>Efecto</span><select id="efecto"></select></label>
+        <label class="campo"><span>Material</span><select id="material"></select></label>
+      </div>
+      <div class="campo"><span>Letras que se mueven</span><div class="fichas" id="letras"></div></div>
+      <label class="campo"><span>Realista o caricatura</span><input type="range" id="caricatura" min="0" max="1" step="0.05" value="0"><span class="modo"><span>Realista</span><span>Caricatura</span></span></label>
+      <div class="doble">
+        <label class="campo"><span>Recorrido</span><input type="range" id="recorrido" min="0.4" max="1.5" step="0.05" value="1"></label>
+        <label class="campo"><span>Retraso entre letras</span><input type="range" id="retraso" min="0" max="0.5" step="0.01" value="0.1"></label>
+      </div>
+      <div class="doble">
+        <label class="campo"><span>Peso</span><input type="range" id="peso" min="0" max="1" step="0.05" value="0.5"></label>
+        <label class="campo"><span>Suavizado</span><input type="range" id="suavizado" min="0" max="1" step="0.05" value="0.5"></label>
+      </div>
+      <div class="doble">
+        <label class="campo"><span>Formato</span><select id="formato"><option value="16:9">16:9 horizontal</option><option value="9:16">9:16 Reels</option><option value="1:1">1:1 cuadrado</option><option value="4:5">4:5 carrusel</option></select></label>
+        <label class="campo"><span>Fuente</span><select id="fuente"><option value="Bricolage LF">Bricolage gruesa</option><option value="Bricolage LF Estrecha">Bricolage estrecha</option><option value="Figtree">Figtree</option><option value="system-ui, sans-serif">Del sistema</option></select></label>
+      </div>
+      <div class="campo"><span>Colores</span>
+        <div class="barra" style="margin:0">
+          <div class="fichas" id="paletas"></div>
+          <input type="color" id="fondo" value="#e6261f" aria-label="Fondo">
+          <input type="color" id="tinta" value="#111111" aria-label="Letras">
+        </div>
+      </div>
+      <label class="campo" style="grid-template-columns:auto 1fr;align-items:center;gap:10px"><input type="checkbox" id="objetos" checked style="width:22px;height:22px"><span>Mostrar hilos, dedo y tablas</span></label>
+    </div>
+  </section>
+
+  <section class="catalogo" aria-label="Catálogo">
+    <h2>Catálogo</h2>
+    <p>Toca una tarjeta para abrirla arriba. Todos se calculan aquí mismo con el motor de física, sin servidor.</p>
+    <div class="filtros" id="filtros"></div>
+    <div class="rejilla" id="rejilla"></div>
+  </section>
+</main>
+<footer><div class="envoltura">Código abierto (MIT) en el repositorio fuentes-herramientas, carpeta letras-fisica. Fuente Bricolage Grotesque con licencia OFL.</div></footer>
+
+<script type="module">
+import { EFECTOS, MATERIALES, simular, dibujarCuadro } from './letras-fisica.js';
+{
+  const $ = i => document.getElementById(i);
+  const TIPOS = { entrada: 'Entrada', acento: 'Acento', salida: 'Salida', bucle: 'Bucle' };
+  const PALETAS = [['#e6261f', '#111111'], ['#0f3d2a', '#f3ead2'], ['#f6a8e0', '#111111'], ['#ffffff', '#111318'], ['#0e1116', '#ffb400'], ['#0a5cff', '#ffffff']];
+  const medidor = document.createElement('canvas').getContext('2d');
+  let actual = 'rebotar', elegidas = null, res = null, rep = null, tSim = 0;
+
+  $('efecto').innerHTML = EFECTOS.map(e => `<option value="${e.id}">${e.nombre}</option>`).join('');
+  $('material').innerHTML = '<option value="">El del efecto</option>' + Object.entries(MATERIALES).map(([k, m]) => `<option value="${k}">${m.nombre}</option>`).join('');
+  $('paletas').innerHTML = PALETAS.map(([f, t], i) => `<button data-p="${i}" aria-label="Paleta ${i + 1}" style="background:${f};color:${t};border-color:${t}">Aa</button>`).join('');
+  $('filtros').innerHTML = ['todos', ...Object.keys(TIPOS)].map(t => `<button data-t="${t}" aria-pressed="${t === 'todos'}">${t === 'todos' ? 'Todos' : TIPOS[t]}</button>`).join('');
+
+  const opciones = () => ({
+    efecto: actual, texto: $('texto').value.replace(/\s*\/\s*/g, '\n') || 'LETRAS', formato: $('formato').value, fuente: `"${$('fuente').value}"`.replace(/"([^"]*,[^"]*)"/, '$1'),
+    caricatura: +$('caricatura').value, recorrido: +$('recorrido').value, retraso: +$('retraso').value, peso_: +$('peso').value, suavizado: +$('suavizado').value,
+    material: $('material').value || null, letras: elegidas,
+  });
+  const estilo = () => ({ fondo: $('fondo').value, tinta: $('tinta').value, objetos: $('objetos').checked ? undefined : false, bucle: true, pausaFinal: 0.9 });
+
+  function fichas() {
+    const op = opciones(), letras = [...op.texto.replace(/\s/g, '')];
+    const r = res && res.informe;
+    $('letras').innerHTML = letras.map((ch, i) => `<button data-i="${i}" aria-pressed="${r ? !!(r[i] && r[i].sel) : true}">${ch.replace(/[<&]/g, '')}</button>`).join('');
+  }
+  function correr() {
+    const t0 = performance.now();
+    $('nota').textContent = 'Calculando…';
+    setTimeout(() => {
+      try {
+        res = simular(opciones(), medidor);
+        tSim = Math.round(performance.now() - t0);
+        rep && rep.parar();
+        rep = mostrar($('lienzo'), res, estilo());
+        $('nota').textContent = `${res.cuadros.length} cuadros · ${tSim} ms`;
+        fichas();
+      } catch (e) { $('nota').textContent = 'No se pudo: ' + e.message; }
+    }, 20);
+  }
+  function mostrar(cv, r, est) {
+    cv.width = r.ancho; cv.height = r.alto;
+    const ctx = cv.getContext('2d'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let t0 = null, id = 0, vivo = true;
+    const dur = r.cuadros.length / r.fps;
+    const f = ts => {
+      if (!vivo) return;
+      if (t0 === null) t0 = ts;
+      let t = (ts - t0) / 1000;
+      if (t > dur + est.pausaFinal) { t0 = ts; t = 0; }
+      dibujarCuadro(ctx, r, quieto ? r.cuadros.length - 1 : Math.floor(t * r.fps), est);
+      if (!quieto) id = requestAnimationFrame(f);
+    };
+    id = requestAnimationFrame(f);
+    return { parar() { vivo = false; cancelAnimationFrame(id); } };
+  }
+  let espera = 0;
+  const luego = () => { clearTimeout(espera); espera = setTimeout(correr, 260); };
+  function abrir(id) {
+    actual = id; elegidas = null;
+    $('efecto').value = id;
+    const ef = EFECTOS.find(e => e.id === id);
+    $('retraso').value = ef.retraso ?? 0.1;
+    document.querySelectorAll('.tarjeta').forEach(t => t.setAttribute('aria-current', t.dataset.id === id));
+    correr();
+  }
+
+  $('efecto').addEventListener('change', e => abrir(e.target.value));
+  for (const id of ['texto', 'caricatura', 'recorrido', 'retraso', 'peso', 'suavizado', 'formato', 'fuente', 'material']) $(id).addEventListener('input', () => { if (id === 'texto') elegidas = null; luego(); });
+  for (const id of ['fondo', 'tinta', 'objetos']) $(id).addEventListener('input', () => { if (res) { rep && rep.parar(); rep = mostrar($('lienzo'), res, estilo()); } });
+  $('letras').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const on = [...$('letras').children].map((x, i) => (x === b ? x.getAttribute('aria-pressed') !== 'true' : x.getAttribute('aria-pressed') === 'true') ? i : -1).filter(i => i >= 0);
+    elegidas = on.length ? on : null; luego();
+  });
+  $('paletas').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const [f, t] = PALETAS[+b.dataset.p]; $('fondo').value = f; $('tinta').value = t;
+    $('fondo').dispatchEvent(new Event('input'));
+  });
+  $('repetir').addEventListener('click', correr);
+  const copiar = async (txt, boton) => {
+    $('codigo').hidden = false; $('codigo').textContent = txt;
+    try { await navigator.clipboard.writeText(txt); boton.textContent = 'Copiado'; setTimeout(() => (boton.textContent = boton.dataset.t), 1500); } catch { /* queda visible para copiar a mano */ }
+  };
+  $('copiarWeb').dataset.t = $('copiarWeb').textContent; $('copiarVideo').dataset.t = $('copiarVideo').textContent;
+  $('copiarWeb').addEventListener('click', e => {
+    const o = opciones(), ex = { efecto: o.efecto, caricatura: o.caricatura, recorrido: o.recorrido, retraso: o.retraso, peso_: o.peso_, suavizado: o.suavizado, ...(o.material ? { material: o.material } : {}), ...(o.letras ? { letras: o.letras } : {}) };
+    copiar(`<h1 id="titulo">${o.texto.replace(/[<&]/g, '')}</h1>\n<script type="module">\n  import { montar } from './letras-fisica/letras-fisica.js';\n  montar(document.getElementById('titulo'), ${JSON.stringify(ex)});\n<\/script>`, e.target);
+  });
+  $('copiarVideo').addEventListener('click', e => {
+    const o = opciones(), q = s => `"${String(s).replace(/"/g, '\\"').replace(/\n/g, '\\n')}"`;
+    copiar(`node exportar.mjs --efecto ${o.efecto} --texto ${q(o.texto)} --formato ${o.formato} --caricatura ${o.caricatura} --recorrido ${o.recorrido} --retraso ${o.retraso} --pesado ${o.peso_} --suavizado ${o.suavizado}${o.material ? ' --material ' + o.material : ''}${o.letras ? ' --letras ' + o.letras.join(',') : ''} --fondo "${$('fondo').value}" --tinta "${$('tinta').value}" --salida ${o.efecto}.mp4`, e.target);
+  });
+  // grabar solo fuera de Claude (allí las descargas están bloqueadas)
+  if (window.top === window.self && window.MediaRecorder) {
+    $('grabar').hidden = false;
+    $('grabar').addEventListener('click', () => {
+      if (!res) return;
+      const cv = $('lienzo'), tipo = MediaRecorder.isTypeSupported('video/mp4') ? 'video/mp4' : 'video/webm';
+      const rec = new MediaRecorder(cv.captureStream(res.fps), { mimeType: tipo, videoBitsPerSecond: 8e6 }), partes = [];
+      rec.ondataavailable = ev => partes.push(ev.data);
+      rec.onstop = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(partes, { type: tipo })); a.download = `${actual}.${tipo.includes('mp4') ? 'mp4' : 'webm'}`; a.click(); $('grabar').textContent = 'Grabar video'; };
+      rep && rep.parar(); rep = mostrar(cv, res, { ...estilo(), pausaFinal: 0.6 });
+      rec.start(); $('grabar').textContent = 'Grabando…';
+      setTimeout(() => rec.stop(), (res.cuadros.length / res.fps + 0.5) * 1000);
+    });
+  }
+
+  // catálogo: cada tarjeta se calcula cuando se ve, una por vez
+  $('rejilla').innerHTML = EFECTOS.map(e => `<button class="tarjeta" data-id="${e.id}" data-tipo="${e.tipo}"><canvas width="640" height="360" aria-hidden="true"></canvas><div><h3>${e.nombre}<em>${TIPOS[e.tipo]} · ${MATERIALES[e.mat].nombre}</em></h3><p>${e.desc}</p></div></button>`).join('');
+  const cola = [], hechas = new Set(), anim = new Map();
+  const TEXTO = { rebotar: 'BOUNCE', apretar: 'SQUEEZE', deslizar: 'SLIDE', rodar: 'ROLL', newton: 'NEWTON', domino: 'DOMINÓ', globo: 'GLOBO', viento: 'VIENTO' };
+  const tarjeta = el => {
+    const id = el.dataset.id, ef = EFECTOS.find(e => e.id === id);
+    const r = simular({ efecto: id, texto: TEXTO[id] || ef.nombre.split(' ')[0].toUpperCase(), formato: '16:9', fuente: '"Bricolage LF"' }, medidor);
+    const i = EFECTOS.indexOf(ef), [f, t] = PALETAS[i % 3];
+    anim.set(id, mostrar(el.querySelector('canvas'), r, { fondo: f, tinta: t, pausaFinal: 1 }));
+  };
+  const io = new IntersectionObserver(ents => {
+    for (const e of ents) {
+      const id = e.target.dataset.id;
+      if (e.isIntersecting && !hechas.has(id)) { hechas.add(id); cola.push(e.target); }
+    }
+  }, { rootMargin: '200px' });
+  document.querySelectorAll('.tarjeta').forEach(el => { io.observe(el); el.addEventListener('click', () => { abrir(el.dataset.id); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); });
+  const trabajar = () => { const el = cola.shift(); if (el) { try { tarjeta(el); } catch (e) { console.error(e); } } setTimeout(trabajar, el ? 30 : 200); };
+  $('filtros').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...$('filtros').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.tarjeta').forEach(t => (t.hidden = b.dataset.t !== 'todos' && t.dataset.tipo !== b.dataset.t));
+  });
+
+  (document.fonts ? document.fonts.load('800 40px "Bricolage LF"').then(() => document.fonts.ready) : Promise.resolve()).then(() => { abrir('rebotar'); trabajar(); });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
