@@ -124,8 +124,11 @@ class Video:
     def pant(self, e, lt):
         """Pantalla de la escena e en su tiempo local lt (sin la transición de entrada)."""
         s = e['img'].copy()
-        if e.get('entrada', 'capas' if e['i'] == 0 else 'circulo') == 'capas':
+        ent = e.get('entrada', 'capas' if e['i'] == 0 else 'circulo')
+        if ent == 'capas':
             s = self._capas(e, lt)
+        elif ent == 'plano':
+            s = self._plano(e, lt)
         d = ImageDraw.Draw(s)
         for q in e.get('conteos', []):
             k = prog(lt, q.get('t', 1.2), q.get('dur', 1.3))
@@ -168,6 +171,37 @@ class Video:
             dx = (1 - b) * (500 if j % 2 else -500) * (j not in (0, len(cortes) - 2))
             dy = (1 - b) * (-120 if j == 0 else 220)
             pegar(s, im.crop((0, y0, SW, y1)), (dx, y0 + dy), out_cubic(k))
+        return s
+
+    def _plano(self, e, lt):
+        """Plano a pantalla: aparecen las guías de espacio en rosado, el contenido entra
+        escalonado en su lugar y las guías se van. Los conteos se llenan después (su `t`)."""
+        im = e['img']
+        cortes = e.get('franjas') or [0, 140, 560, 1010, 1310, 1450, SH]
+        cortes = [int(xy_pant((0, c))[1]) for c in cortes]
+        margen = int(e.get('margen_guias', 48))
+        rosa = tuple(e.get('color_guias', (255, 64, 129)))
+        s = Image.new('RGBA', im.size, im.getpixel((4, SH // 2)))
+        # 1) guías: márgenes laterales y separaciones entre franjas (0,35 a 0,85 s), se van de 1,9 a 2,3 s
+        kg = out_cubic(prog(lt, .35, .5)) * (1 - prog(lt, 1.9, .4))
+        if kg > 0:
+            g = Image.new('RGBA', im.size, (0, 0, 0, 0))
+            d = ImageDraw.Draw(g)
+            a_banda, a_linea = int(70 * kg), int(200 * kg)
+            d.rectangle((0, 0, margen, SH), fill=rosa + (a_banda,))
+            d.rectangle((SW - margen, 0, SW, SH), fill=rosa + (a_banda,))
+            for j, y in enumerate(cortes[1:-1]):
+                kj = out_cubic(prog(lt, .35 + .08 * j, .5))
+                x1 = margen + (SW - 2 * margen) * kj
+                d.rectangle((margen, y - 8, x1, y + 8), fill=rosa + (int(a_banda * .8),))
+                d.line((margen, y, x1, y), fill=rosa + (a_linea,), width=2)
+            s.alpha_composite(g)
+        # 2) contenido: cada franja entra con 80 ms de diferencia, sube 36 px y aparece
+        for j, (y0, y1) in enumerate(zip(cortes, cortes[1:])):
+            k = prog(lt, .95 + j * .08, .55)
+            if k <= 0:
+                continue
+            pegar(s, im.crop((0, y0, SW, y1)), (0, y0 + (1 - out_cubic(k)) * 36), out_cubic(k))
         return s
 
     def _escaneo(self, s, q, lt):
@@ -232,7 +266,7 @@ class Video:
         lt = t - e['t0']
         s = self.pant(e, lt)
         ent = e.get('entrada', 'capas' if e['i'] == 0 else 'circulo')
-        if e['i'] > 0 and lt < 1.0 and ent != 'capas':
+        if e['i'] > 0 and lt < 1.0 and ent not in ('capas', 'plano'):
             prev = self.esc[e['i'] - 1]
             a = self._fin(prev)
             k = prog(lt, 0, .9)
