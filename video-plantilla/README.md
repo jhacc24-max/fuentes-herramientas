@@ -55,7 +55,7 @@ Cada escena:
 | `pantalla`, `duracion` | captura y segundos |
 | `lado` | dónde va el texto: `izquierda`, `derecha`, `arriba`, `abajo`, `centro` (el celular se aparta al otro lado) |
 | `titulo`, `sub` | líneas de texto; `*palabra*` sale en color de acento |
-| `entrada` | `capas` (se arma por franjas), `circulo` (desde el último toque), `hoja` (sube), `fundido` |
+| `entrada` | `capas` (se arma por franjas), `plano` (guías rosadas de espacio y el contenido entra escalonado; `margen_guias`, `color_guias`), `circulo` (desde el último toque), `hoja` (sube), `fundido` |
 | `giro` | `true`: el celular da una vuelta completa al entrar |
 | `toques` | `[{x, y, t}]` pulso en la pantalla y el celular cede |
 | `focos`, `destellos` | resaltar o pasar luz sobre un recuadro |
