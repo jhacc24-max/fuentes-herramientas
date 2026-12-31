@@ -1,4 +1,4 @@
-/*! texto-animado.css · 36 efectos de texto · código propio, sin dependencias · MIT
+/*! texto-animado.css · 37 efectos de texto · código propio, sin dependencias · MIT
    Uso: <h1 data-ta="wave">Texto</h1>  +  texto-animado.js
    Color del acento: --ta-acc (cámbialo en :root o en el elemento). */
 :root{--ta-acc:#ff2e7e}
@@ -145,6 +145,18 @@
 @keyframes ta-echo{0%,100%{transform:none;text-shadow:none}50%{transform:translateY(-.14em);text-shadow:.05em .1em 0 color-mix(in srgb,var(--ta-acc) 60%,transparent),.1em .2em 0 color-mix(in srgb,var(--ta-acc) 32%,transparent),.15em .3em 0 color-mix(in srgb,var(--ta-acc) 14%,transparent)}}
 
 /* Movimiento reducido: texto quieto y legible */
+/* 37 tachar (JS): precio anterior tachado y precio nuevo */
+.ta-of{display:inline-flex;align-items:baseline;gap:.3em;white-space:nowrap}
+.ta-viejo{position:relative;font-size:.58em;opacity:.72}
+.ta-viejo::after{content:"";position:absolute;left:-.1em;right:-.1em;top:52%;height:max(2px,.08em);border-radius:1em;background:var(--ta-raya,var(--ta-of,var(--ta-acc)));transform-origin:0 50%}
+.ta-nuevo{color:var(--ta-of,var(--ta-acc))}
+.ta-of-on .ta-viejo{animation:ta-vj .26s cubic-bezier(.2,.8,.2,1) .67s backwards}
+.ta-of-on .ta-viejo::after{animation:ta-ry .32s cubic-bezier(.5,0,.2,1) .35s backwards}
+.ta-of-on .ta-nuevo{animation:ta-nv .32s cubic-bezier(.2,.8,.2,1) .67s backwards}
+@keyframes ta-vj{from{font-size:1em;opacity:1}}
+@keyframes ta-ry{from{transform:scaleX(0)}}
+@keyframes ta-nv{from{opacity:0;transform:translateY(.35em)}}
+
 @media (prefers-reduced-motion:reduce){.ta,.ta *{animation:none!important;transition:none!important}.ta::before,.ta::after{content:none!important}.ta .ta-c,.ta .ta-v{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}}
 .ta-reduce .ta,.ta-reduce .ta *{animation:none!important;transition:none!important}
 .ta-reduce .ta::before,.ta-reduce .ta::after{content:none!important}

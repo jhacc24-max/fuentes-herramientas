@@ -1,4 +1,4 @@
-/*! texto-animado.js · 36 efectos de texto · código propio, sin dependencias · MIT
+/*! texto-animado.js · 37 efectos de texto · código propio, sin dependencias · MIT
    HTML:  <h1 data-ta="wave">Texto</h1>   (se anima al verse en pantalla)
    Opciones: data-ta-on="view|load|hover"  data-ta-loop="4000"  data-ta-to="Palabra2|Palabra3"
    JS:    TA.play(el,'decode')  ·  TA.set(el,'S/ 32.50','odometer')  ·  TA.stop(el)  ·  TA.init(raiz)
@@ -47,9 +47,13 @@
       var h = '<span class="ta-w">' + graf(wd).map(function (c) { return '<span class="ta-c" style="--i:' + (i++) + '">' + esc(c) + '</span>'; }).join('') + '</span>';
       i++; return h;
     }).join(' ');
+    var pal = el.getAttribute('data-ta-por') === 'palabra';
+    if (el._taOf) { el._taOf = null; }
     el.innerHTML = '<span class="ta-sr">' + esc(text) + '</span><span class="ta-v" aria-hidden="true">' + vis + '</span>';
     el.style.setProperty('--n', Math.max(1, i - 1));
     el.classList.add('ta');
+    // data-ta-por="palabra": las letras de una palabra entran juntas
+    if (pal) Array.prototype.forEach.call(el.querySelectorAll('.ta-w'), function (p, k) { Array.prototype.forEach.call(p.children, function (c) { c.style.setProperty('--i', k * 1.5); }); });
     return chars(el);
   }
   var chars = function (el) { return Array.prototype.slice.call(el.querySelectorAll('.ta-v .ta-c')); };
@@ -257,6 +261,20 @@
     return end;
   }
 
+  // 37 tachar: raya sobre el precio anterior, se achica y entra el nuevo. Al terminar quedan los dos.
+  function tachar(el, o, quieto) {
+    var W = words(el, o || {}); if (!W || W.w.length < 2) return null;
+    if (el._taOf) el._taOf();
+    var v = el.querySelector('.ta-v'), sr = el.querySelector('.ta-sr'), antes = W.w[0], ahora = W.w[1], of = d.createElement('span');
+    of.className = 'ta-of' + (quieto ? '' : ' ta-of-on'); of.setAttribute('aria-hidden', 'true');
+    of.innerHTML = '<span class="ta-viejo">' + esc(antes) + '</span><span class="ta-nuevo">' + esc(ahora) + '</span>';
+    v.style.display = 'none'; el.appendChild(of);
+    if (sr) sr.textContent = 'Antes ' + antes + ', ahora ' + ahora;
+    var end = function () { of.remove(); v.style.display = ''; el._taOf = null; };
+    el._taOf = end; el._taQuieto = function () { of.classList.remove('ta-of-on'); };
+    return end;
+  }
+
   // Tabla de efectos. loop: se repite solo. pre: prepara antes de arrancar. run: anima con JS.
   var L = { loop: true }, O = {};
   var FX = {
@@ -265,7 +283,8 @@
     drop: O, pop: O, flip: O, fold: O, tracking: O, marker: O,
     squiggle: L, block: O, shuffle: { pre: varsPre('shuffle') }, boil: { loop: true, pre: defs }, neon: O, fallapart: { pre: varsPre('fall') },
     converge: { pre: varsPre('conv') }, particles: { run: particles }, swing: L, weight: L, skew: L, extrude: L,
-    pixelate: { run: pixelate }, retype: { run: retype, loop: true }, hop: L, split: L, echo: L, ring: { run: ring }
+    pixelate: { run: pixelate }, retype: { run: retype, loop: true }, hop: L, split: L, echo: L, ring: { run: ring },
+    tachar: { run: function (el, cs, o) { return tachar(el, o); }, quieto: function (el, o) { return tachar(el, o, true); } }
   };
 
   function stop(el) {
@@ -281,7 +300,7 @@
     var fx = FX[name]; if (!fx) return;
     stop(el);
     if (o.text != null || !el.hasAttribute('data-ta-text')) split(el, o.text);
-    if (reduced()) return;
+    if (reduced()) { if (fx.quieto) el._taStop = fx.quieto(el, o); return; }
     var cs = chars(el);
     el._taFx = name; el.classList.add('ta-' + name);
     if (fx.pre) fx.pre(el, cs, o);
@@ -315,6 +334,7 @@
     Array.prototype.forEach.call(list, function (el) {
       if (el._taInit) return; el._taInit = 1;
       split(el);
+      if (el.getAttribute('data-ta') === 'tachar' && el.getAttribute('data-ta-to')) el.querySelector('.ta-sr').textContent = 'Antes ' + el.getAttribute('data-ta-text') + ', ahora ' + el.getAttribute('data-ta-to').split('|')[0];
       var name = el.getAttribute('data-ta'), on = el.getAttribute('data-ta-on') || 'view';
       if (!reduced() && FX[name] && !FX[name].run) el.classList.add('ta-' + name);
       if (on === 'load') start(el);
@@ -325,7 +345,7 @@
     });
   }
 
-  if (mq.addEventListener) mq.addEventListener('change', function () { if (mq.matches) Array.prototype.forEach.call(d.querySelectorAll('.ta'), stop); });
+  if (mq.addEventListener) mq.addEventListener('change', function () { if (mq.matches) Array.prototype.forEach.call(d.querySelectorAll('.ta'), function (el) { if (el._taOf) el._taQuieto(); else stop(el); }); });
 
   var api = { init: init, play: play, set: set, stop: stop, split: split, reduced: reduced, effects: Object.keys(FX), info: FX };
   w.TA = w.TextoAnimado = api;
